@@ -18,7 +18,7 @@
     "@clerk/backend": "^3.33.1",
     "@fastify/rate-limit": "11.3.0",
     "@fastify/websocket": "11.3.7",
-    "@sentry/node": "^11.20.0",
+    "@sentry/node": "^11.27.0",
     "fastify": "5.12.8",
     "pg": "8.23.1"
   },
