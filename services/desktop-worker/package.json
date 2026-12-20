@@ -15,7 +15,7 @@
     "@agentbridge/continuity": "workspace:*",
     "@agentbridge/crypto": "workspace:*",
     "@agentbridge/protocol": "workspace:*",
-    "ws": "8.23.0"
+    "ws": "8.23.3"
   },
   "devDependencies": {
     "@types/node": "26.6.11",
