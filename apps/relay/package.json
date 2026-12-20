@@ -1,0 +1,32 @@
+{
+  "name": "@agentbridge/relay",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:vercel": "node scripts/build-vercel.mjs",
+    "dev": "tsx src/main.ts",
+    "lint": "eslint src --max-warnings=0",
+    "migrate": "tsx src/migrate.ts",
+    "start": "node dist/main.js",
+    "test": "vitest run --exclude \"dist/**\"",
+    "test:coverage": "vitest run --coverage --exclude \"dist/**\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@clerk/backend": "^3.33.1",
+    "@fastify/rate-limit": "11.3.0",
+    "@fastify/websocket": "11.3.7",
+    "@sentry/node": "^11.20.0",
+    "fastify": "5.12.8",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@types/pg": "8.23.1",
+    "@types/ws": "8.18.2",
+    "esbuild": "0.28.2",
+    "tsx": "4.23.15"
+  }
+}

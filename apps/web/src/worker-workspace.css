@@ -1,0 +1,290 @@
+.worker-workspace {
+  --ink: #eaf4ec;
+  --muted: #a7b9b4;
+  --line: #314542;
+  --accent: #d8ff72;
+  min-height: 100svh;
+  padding: 0 clamp(1rem, 5vw, 5.5rem) 3rem;
+  background: #101817;
+  color: var(--ink);
+  font-family: "Geist", system-ui, sans-serif;
+}
+
+.worker-header,
+.worker-grid {
+  max-width: 76rem;
+  margin-inline: auto;
+}
+
+.worker-header {
+  min-height: 4.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.worker-brand {
+  font-weight: 850;
+  letter-spacing: 0.18em;
+}
+.worker-connection,
+.worker-kicker,
+.worker-portrait footer span {
+  font:
+    650 0.75rem/1.4 "IBM Plex Mono",
+    monospace;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+}
+.worker-connection::before {
+  content: "";
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  margin-right: 0.55rem;
+  background: #e4bc83;
+}
+.worker-connection[data-paired="true"]::before {
+  background: var(--accent);
+}
+
+.worker-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(17rem, 1fr);
+  gap: clamp(1rem, 4vw, 4rem);
+  align-items: start;
+  padding-top: clamp(2rem, 7vw, 6rem);
+}
+.worker-console {
+  min-width: 0;
+}
+.worker-kicker {
+  color: var(--accent);
+  margin: 0 0 0.7rem;
+}
+.worker-workspace h1 {
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  letter-spacing: -0.075em;
+  line-height: 0.96;
+  margin: 0 0 1.25rem;
+}
+.worker-description {
+  color: var(--muted);
+  margin: 0 0 2rem;
+  max-width: 34ch;
+}
+.worker-device {
+  border-block: 1px solid var(--line);
+  margin-block: 1rem;
+  padding-block: 0.8rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.worker-device code {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.worker-workspace label {
+  display: block;
+  margin-bottom: 0.8rem;
+  color: var(--ink);
+}
+.worker-workspace :is(input[type="password"], textarea) {
+  display: block;
+  width: 100%;
+  margin-top: 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  padding: 0.8rem;
+  background: #192321;
+  color: var(--ink);
+}
+.worker-workspace textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+.worker-workspace textarea::placeholder {
+  color: var(--muted);
+}
+.worker-workspace input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+.worker-workspace button {
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: #202b28;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 0.45rem;
+  font-weight: 650;
+}
+.worker-workspace button.worker-primary {
+  color: #15200c;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.worker-workspace button:enabled:hover {
+  filter: brightness(1.18);
+}
+.worker-workspace button:disabled {
+  opacity: 0.62;
+  cursor: default;
+}
+.worker-workspace :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.worker-actions,
+.worker-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+.worker-tools {
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+  margin-block: 1.25rem;
+}
+.worker-output {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--accent);
+  margin: 1rem 0;
+}
+.worker-output:empty {
+  display: none;
+}
+
+.worker-portrait {
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: #192624;
+}
+.worker-portrait footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.85rem 1rem;
+  border-top: 1px solid var(--line);
+}
+.robot-stage {
+  display: grid;
+  place-items: center;
+  position: relative;
+  min-height: clamp(15rem, 32vw, 25rem);
+  perspective: 650px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at center, #3c6052 0%, transparent 68%),
+    repeating-linear-gradient(90deg, transparent 0 31px, #ffffff12 31px 32px),
+    repeating-linear-gradient(0deg, #182623 0 31px, #283b34 31px 32px);
+}
+.robot-orbit {
+  position: absolute;
+  inset: 14% 12%;
+  border: 1px solid #bce1ad75;
+  border-radius: 50%;
+  transform: rotateX(59deg) rotateZ(-25deg);
+  box-shadow: 0 0 3rem #ceff7430;
+}
+.robot-model {
+  position: relative;
+  width: 10rem;
+  transform: rotateY(-17deg) rotateZ(-8deg);
+  animation: robot-hover 5s ease-in-out infinite;
+  filter: drop-shadow(1.3rem 1.7rem 1rem #09110e90);
+}
+.robot-head,
+.robot-body {
+  border: 1px solid #f0f5d7;
+  background: linear-gradient(145deg, #e8edce 0%, #aabf98 43%, #637c68 80%);
+  box-shadow:
+    inset 0 0.2rem 0.35rem #fff9,
+    inset -1rem -0.45rem 1rem #0819104a;
+}
+.robot-head {
+  padding: 0.8rem;
+  height: 7rem;
+  border-radius: 2rem;
+}
+.robot-visor {
+  height: 100%;
+  border-radius: 1.25rem;
+  border: 1px solid #19382c;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.45rem;
+  background: linear-gradient(145deg, #254239, #0a1915 70%);
+  box-shadow: inset 0 0.2rem 0.65rem #03110c;
+}
+.robot-visor i {
+  width: 0.65rem;
+  height: 1.2rem;
+  border-radius: 1rem;
+  background: #e1ff86;
+  box-shadow: 0 0 1rem #d1ff60;
+}
+.robot-antenna {
+  position: absolute;
+  bottom: 99%;
+  left: 60%;
+  width: 0.21rem;
+  height: 1.35rem;
+  background: #a8bba5;
+}
+.robot-antenna::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -0.22rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: #d8ff72;
+  box-shadow: 0 0 0.8rem #d8ff72;
+}
+.robot-body {
+  width: 55%;
+  margin: 0.38rem auto 0;
+  padding: 0.4rem;
+  border-radius: 0.8rem 1.1rem 1.5rem 1.5rem;
+  color: #142b1e;
+  text-align: center;
+  font: 800 0.85rem/1.3 monospace;
+  letter-spacing: 0.15em;
+}
+
+@keyframes robot-hover {
+  50% {
+    transform: translateY(-0.6rem) rotateY(10deg) rotateZ(-4deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .robot-model {
+    animation: none;
+  }
+}
+@media (max-width: 700px) {
+  .worker-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .worker-portrait {
+    grid-row: 1;
+  }
+  .robot-stage {
+    min-height: 12rem;
+  }
+  .robot-model {
+    scale: 0.82;
+  }
+}

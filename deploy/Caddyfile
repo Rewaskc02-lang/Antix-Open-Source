@@ -1,0 +1,15 @@
+{$ANTIX_DOMAIN} {
+  encode zstd gzip
+
+  @relay path /health /ready /v1/* /ws
+  reverse_proxy @relay relay:3001
+  reverse_proxy web:8080
+
+  header {
+    Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options "nosniff"
+    X-Frame-Options "DENY"
+    Referrer-Policy "no-referrer"
+    Permissions-Policy "camera=(self), microphone=(), geolocation=()"
+  }
+}

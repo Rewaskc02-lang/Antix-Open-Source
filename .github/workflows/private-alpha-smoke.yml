@@ -1,0 +1,44 @@
+name: Private alpha smoke test
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: HTTPS origin to verify
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Verify deployed web and relay
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TARGET_URL: ${{ inputs.target_url }}
+
+    steps:
+      - name: Validate target origin
+        shell: bash
+        run: |
+          case "$TARGET_URL" in
+            https://*) ;;
+            *) echo "target_url must be an HTTPS origin" >&2; exit 2 ;;
+          esac
+
+      - name: Verify website
+        run:
+          curl --fail --silent --show-error --location --retry 3 --max-time 20
+          "$TARGET_URL/" >/dev/null
+
+      - name: Verify relay process health
+        run:
+          curl --fail --silent --show-error --retry 3 --max-time 20
+          "$TARGET_URL/health" | grep --fixed-strings '"status":"ok"'
+
+      - name: Verify relay database readiness
+        run:
+          curl --fail --silent --show-error --retry 3 --max-time 20
+          "$TARGET_URL/ready" | grep --fixed-strings '"status":"ready"'

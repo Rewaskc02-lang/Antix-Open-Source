@@ -1,0 +1,21 @@
+FROM node:24-alpine AS build
+WORKDIR /app
+RUN corepack enable
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json tsconfig*.json eslint.config.js ./
+COPY apps/relay/package.json apps/relay/package.json
+COPY packages packages
+COPY apps/relay apps/relay
+RUN pnpm install --frozen-lockfile --ignore-scripts
+RUN pnpm --filter @agentbridge/relay build
+
+FROM node:24-alpine
+ENV NODE_ENV=production
+WORKDIR /app
+RUN addgroup -S antix && adduser -S -G antix antix
+COPY --from=build --chown=antix:antix /app/node_modules ./node_modules
+COPY --from=build --chown=antix:antix /app/apps/relay/node_modules ./apps/relay/node_modules
+COPY --from=build --chown=antix:antix /app/apps/relay/dist ./apps/relay/dist
+COPY --from=build --chown=antix:antix /app/apps/relay/package.json ./apps/relay/package.json
+USER antix
+EXPOSE 3001
+CMD ["node", "apps/relay/dist/main.js"]

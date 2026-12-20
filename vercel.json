@@ -1,0 +1,42 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "relay": {
+      "root": "apps/relay",
+      "framework": "fastify",
+      "entrypoint": "src/app.mts",
+      "buildCommand": "pnpm build:vercel",
+      "devCommand": "pnpm dev"
+    },
+    "web": {
+      "root": "apps/web",
+      "framework": "vite"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/v1/(.*)",
+      "destination": {
+        "service": "relay"
+      }
+    },
+    {
+      "source": "/health",
+      "destination": {
+        "service": "relay"
+      }
+    },
+    {
+      "source": "/ready",
+      "destination": {
+        "service": "relay"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "web"
+      }
+    }
+  ]
+}

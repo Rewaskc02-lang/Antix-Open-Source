@@ -1,0 +1,99 @@
+name: antix
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: antix
+      POSTGRES_USER: antix
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:?set DATABASE_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./deploy:/opt/antix:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U antix -d antix"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  migrate:
+    image: postgres:18-alpine
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: ${DATABASE_PASSWORD:?set DATABASE_PASSWORD}
+    volumes:
+      - ./apps/relay/migrations:/migrations:ro
+    command:
+      - sh
+      - -ec
+      - psql -h postgres -U antix -d antix -v ON_ERROR_STOP=1 -f
+        /migrations/001_blind_relay.sql
+    restart: "no"
+
+  relay:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.relay
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      DATABASE_URL:
+        postgresql://antix:${DATABASE_PASSWORD:?set
+        DATABASE_PASSWORD}@postgres:5432/antix
+      HOST: 0.0.0.0
+      PORT: 3001
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3001/ready').then(r=>{if(!r.ok)process.exit(1)})",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.web
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  gateway:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    depends_on:
+      relay:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+    environment:
+      ANTIX_DOMAIN: ${ANTIX_DOMAIN:?set ANTIX_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:2019/config/"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_data:
+  caddy_data:
+  caddy_config:

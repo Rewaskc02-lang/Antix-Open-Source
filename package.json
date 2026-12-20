@@ -1,0 +1,41 @@
+{
+  "name": "agentbridge",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Secure, agent-agnostic remote control for local coding agents.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "packageManager": "pnpm@12.5.1",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "audit": "pnpm audit --audit-level=high",
+    "build": "turbo run build",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm --filter @agentbridge/relay build:vercel && node --check apps/relay/dist/app.mjs",
+    "demo:fake": "node scripts/demos/fake-session.mjs",
+    "demo:pairing": "node scripts/demos/secure-pairing.mjs",
+    "demo:relay": "node scripts/demos/blind-relay.mjs",
+    "demo:worker": "node scripts/demos/worker-crash-recovery.mjs",
+    "demo:codex": "node scripts/demos/codex-adapter.mjs",
+    "demo:codex:guards": "node scripts/demos/codex-adapter-guards.mjs",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "lint": "eslint . --max-warnings=0",
+    "package:macos-alpha": "pnpm --filter @agentbridge/desktop-worker build && node scripts/package-macos-worker.mjs",
+    "test": "node --test scripts/foundation.test.mjs scripts/release-gates.test.mjs scripts/spikes/codex-app-server.test.mjs && turbo run test",
+    "test:coverage": "turbo run test:coverage",
+    "typecheck": "turbo run typecheck"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "10.16.0",
+    "globals": "17.14.0",
+    "prettier": "3.10.1",
+    "turbo": "2.11.13",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
+  }
+}

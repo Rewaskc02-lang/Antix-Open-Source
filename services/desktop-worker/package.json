@@ -1,0 +1,24 @@
+{
+  "name": "@agentbridge/desktop-worker",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "eslint src --max-warnings=0",
+    "test": "vitest run --exclude \"dist/**\"",
+    "test:coverage": "vitest run --coverage --exclude \"dist/**\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@agentbridge/agent-adapter": "workspace:*",
+    "@agentbridge/continuity": "workspace:*",
+    "@agentbridge/crypto": "workspace:*",
+    "@agentbridge/protocol": "workspace:*",
+    "ws": "8.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@types/ws": "8.18.2"
+  }
+}

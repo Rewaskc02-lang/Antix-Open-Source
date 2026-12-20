@@ -1,0 +1,38 @@
+{
+  "name": "@agentbridge/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -b && vite build",
+    "predev": "pnpm --filter @agentbridge/crypto build && pnpm --filter @agentbridge/continuity build",
+    "dev": "vite --host 127.0.0.1",
+    "e2e": "playwright test",
+    "lint": "eslint src e2e vite.config.ts playwright.config.ts --max-warnings=0",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "vitest run --exclude \"dist/**\" --exclude \"e2e/**\"",
+    "test:coverage": "vitest run --coverage --exclude \"dist/**\" --exclude \"e2e/**\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@agentbridge/continuity": "workspace:*",
+    "@agentbridge/crypto": "workspace:*",
+    "@clerk/react": "^6.19.7",
+    "@sentry/react": "^11.20.0",
+    "@zxing/browser": "^0.2.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "jsdom": "^31.0.1",
+    "vite": "^8.4.0"
+  }
+}

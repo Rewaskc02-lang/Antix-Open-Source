@@ -1,0 +1,14 @@
+packages:
+  - "apps/*"
+  - "services/*"
+  - "packages/*"
+  - "adapters/*"
+
+allowBuilds:
+  esbuild: true
+disallowWorkspaceCycles: true
+saveWorkspaceProtocol: rolling
+sharedWorkspaceLockfile: true
+
+overrides:
+  cross-spawn: 7.1.1
