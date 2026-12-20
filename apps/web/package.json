@@ -17,7 +17,7 @@
   "dependencies": {
     "@agentbridge/continuity": "workspace:*",
     "@agentbridge/crypto": "workspace:*",
-    "@clerk/react": "^6.19.7",
+    "@clerk/react": "^6.22.2",
     "@sentry/react": "^11.20.0",
     "@zxing/browser": "^0.2.1",
     "react": "^19.3.1",
