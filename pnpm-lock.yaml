@@ -219,8 +219,8 @@ importers:
         specifier: 11.3.0
         version: 11.3.0
       '@fastify/websocket':
-        specifier: 11.3.7
-        version: 11.3.7
+        specifier: 11.3.8
+        version: 11.3.8
       '@sentry/node':
         specifier: ^11.20.0
         version: 11.20.0
@@ -794,8 +794,8 @@ packages:
   '@fastify/rate-limit@11.3.0':
     resolution: {integrity: sha512-n+gmOdTRReRA+UGI/cPAvG4bW4FCDLofInXNkTX42/rkMPy/8ii8LsLWHUU1KC+jJRdBtOD9Zs+Js8168eS/4A==}
 
-  '@fastify/websocket@11.3.7':
-    resolution: {integrity: sha512-fkkS87CkAOY/MzvJrB94S729RxvIbLHXv2LNGkPifli4/q4IdeicpcFoxgJ3oVmIRVNSi4W6FZai5AmRhzhhTw==}
+  '@fastify/websocket@11.3.8':
+    resolution: {integrity: sha512-S4FhzLUOl0RNz0/sk93TP1DX4vhObG4y9nG3RzTH2O/iyrVhJm1uSxvYbpj8EGI1pCfFOz0BUOBR9I1aOwqy3g==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -2700,7 +2700,7 @@ snapshots:
       ip-address: 10.7.6
       toad-cache: 3.7.4
 
-  '@fastify/websocket@11.3.7':
+  '@fastify/websocket@11.3.8':
     dependencies:
       duplexify: 4.1.3
       fastify-plugin: 6.0.1
