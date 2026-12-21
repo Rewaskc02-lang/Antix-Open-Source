@@ -14,6 +14,19 @@ VITE_DEMO_MODE=true pnpm --filter @agentbridge/web dev
 Open the local URL printed by Vite. The demo uses a fake agent so you can
 explore the browser flow without running a real coding task.
 
+## Contribute
+
+- Pick a
+  [good first issue](https://github.com/Rewaskc02-lang/Antix-Open-Source/labels/good%20first%20issue).
+  You can work on the local demo without a Mac worker or a hosted account.
+- [Report a bug or suggest an improvement](https://github.com/Rewaskc02-lang/Antix-Open-Source/issues/new/choose).
+  For suspected vulnerabilities, follow the [security policy](SECURITY.md).
+- [Fork the repository](https://github.com/Rewaskc02-lang/Antix-Open-Source/fork),
+  make a focused change, and open a pull request from your fork into `main`. See
+  the [contributing guide](CONTRIBUTING.md) for checks and review tips.
+
+## About Antix
+
 Antix is the home of AgentBridge, an early-stage project that pairs a phone or
 browser with a coding agent running on a developer's computer. Its design keeps
 the developer in control: the desktop worker makes outbound connections only,
