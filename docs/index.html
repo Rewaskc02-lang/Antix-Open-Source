@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Antix | Recover interrupted coding agent sessions</title>
+<meta name="description" content="Try an interactive example of coding agent recovery and handoff. Explore open TypeScript and React contributions to Antix.">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1120px;padding:0 5%;color:#172f31;background:#f5f5ee;font:17px/1.55 system-ui,sans-serif}nav,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}nav,footer{padding:26px 0;border-bottom:1px solid #c8d0c6}nav b{font-size:24px;letter-spacing:-1px}a{color:#126354;text-underline-offset:4px}a:hover{text-decoration-thickness:3px}main{display:grid;grid-template-columns:1fr 1fr;gap:5%;padding:72px 0;align-items:center}h1{font-size:clamp(42px,5.3vw,72px);line-height:1.04;letter-spacing:-.06em;margin:16px 0}small,.tag{font:600 12px/1.6 monospace;letter-spacing:.08em;text-transform:uppercase}small{color:#266f5d}p{max-width:48ch}.panel{background:#122f32;color:#f2f9ef;border-radius:22px;padding:clamp(19px,3vw,34px);box-shadow:0 14px 34px #092e3014}.tag{color:#b1e9c8}.track{display:flex;align-items:center;gap:10px;margin:24px 0}.track i{height:1px;flex:1;background:#739698}.track span{font:600 18px monospace;padding:16px;border-radius:50%;color:#112e2d;background:#a4ebc2}.track .gap{border:1px dashed #fdd392;background:none;color:#fdd392}.panel h2{font-size:26px;letter-spacing:-.04em;margin:0}.panel p{color:#cee0de;margin:10px 0 24px}button{border:0;cursor:pointer;background:#b2f1cc;color:#11392d;padding:13px 17px;border-radius:10px;font:600 15px system-ui}button:hover{background:white}button+button{color:white;background:transparent;text-decoration:underline}button+button:hover{color:#11392d}section{border-top:1px solid #c8d0c6;padding:28px 0}h2{letter-spacing:-.04em}article{display:grid;grid-template-columns:1fr 2fr;gap:20px;padding:17px 0;border-top:1px solid #d9ded5}footer{font-size:14px;border-top:1px solid #c8d0c6}pre{white-space:pre-wrap;font-size:14px;border-left:3px solid #b2f1cc;padding-left:14px}a:focus-visible,button:focus-visible{outline:3px solid #de8320;outline-offset:4px}@media(max-width:780px){main,article{grid-template-columns:1fr;gap:16px}main{padding:30px 0}article{gap:4px}nav{font-size:15px}}
+</style>
+</head>
+<body>
+<nav><b>∿ Antix</b><a href="#build">Contribute</a><a href="https://github.com/Rewaskc02-lang/Antix-Open-Source">GitHub ↗</a></nav>
+<main>
+<div><small>Open source · Developer preview</small>
+<h1>Pick up where your agent stopped.</h1>
+<p>Follow a local coding agent from your browser. When a connection drops, see what finished and what still needs checking before you continue.</p>
+<p><a href="https://github.com/Rewaskc02-lang/Antix-Open-Source#antix">Run the local demo →</a></p></div>
+<div class="panel">
+<div class="bar tag"><span>Interactive simulation</span><span id="step">01 / 04</span></div>
+<div aria-live="polite" aria-atomic="true">
+<div class="track" aria-hidden="true"><span>1</span><i></i><span class="gap" id="two">?</span><i></i><span>3</span></div>
+<h2 id="headline">One event is missing</h2>
+<p id="copy">Your agent started a test run. Event 3 arrived, but event 2 is missing. Antix keeps 3 and acknowledges only 1.</p>
+<pre id="summary" hidden>Task     Fix the retry button
+Done     Targeted test passed
+Pending  Verify the full suite
+Next     Check status before rerunning</pre>
+</div>
+<div class="bar"><button id="next">Reconnect →</button><button id="reset">Reset</button></div>
+<noscript>Enable JavaScript for this walkthrough.</noscript>
+</div>
+</main>
+<small>Fictional session · No account, camera or API keys · No commands executed</small>
+<section id="build"><small>Contributor roadmap</small><h2>Choose a problem to solve</h2>
+<article><b>First React change</b><div>When a prompt changes, its copied notice becomes stale. <a href="https://github.com/Rewaskc02-lang/Antix-Open-Source/issues/24">Test the edit flow →</a></div></article>
+<article><b>Browser reliability</b><div>What happens if a camera starts after pairing is cancelled? <a href="https://github.com/Rewaskc02-lang/Antix-Open-Source/issues/28">Handle late startup →</a></div></article>
+<article><b>Session recovery</b><div>Two events arrive with the same number but different types. <a href="https://github.com/Rewaskc02-lang/Antix-Open-Source/issues/31">Design conflict handling →</a></div></article>
+<p><a href="https://github.com/Rewaskc02-lang/Antix-Open-Source/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22">All open starter tasks</a> · <a href="https://github.com/Rewaskc02-lang/Antix-Open-Source/blob/main/CONTRIBUTING.md">How to submit a PR</a></p>
+</section>
+<footer>Antix · Apache 2.0<a href="https://github.com/Rewaskc02-lang/Antix-Open-Source/discussions">Ask a question ↗</a><a href="https://github.com/Rewaskc02-lang/Antix-Open-Source/security/policy">Security policy</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+const steps=[
+[el('headline').textContent,el('copy').textContent,'Reconnect →'],
+['The gap closes','Event 2 reports that the targeted test passed. With events 1, 2 and 3 in order, the recovery cursor advances to 3.','Replay event 3 →'],
+['Three events, not four','The same completion arrives again. The cursor stays at 3. The full suite is still unverified.','Review handoff →'],
+['Ready for another agent','Check the handoff before continuing. A missing result is no reason to repeat a command automatically.','Try again ↺']
+];
+let index=0;
+function render(n){
+index=n;
+el('step').textContent='0'+(n+1)+' / 04';
+el('two').textContent=n?'2':'?';
+el('two').className=n?'':'gap';
+el('headline').textContent=steps[n][0];
+el('copy').textContent=steps[n][1];
+el('next').textContent=steps[n][2];
+el('summary').hidden=n!==3;
+}
+el('next').onclick=()=>render((index+1)%4);
+el('reset').onclick=()=>render(0);
+</script>
+</body>
+</html>
