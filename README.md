@@ -18,7 +18,7 @@ Follow a local AI coding agent from your phone or browser.
 
 When a connection drops, which commands finished? Which still need checking?
 
-Antix helps you review the session and hand off unfinished work to another agent.
+Review the session and hand off unfinished work to another agent.
 
 ## See recovery in action
 
