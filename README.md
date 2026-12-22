@@ -1,31 +1,34 @@
+<a href="https://rewaskc02-lang.github.io/Antix-Open-Source/">
+  <img src="docs/assets/antix-recovery.svg" width="100%" alt="Antix recovery simulation. After a disconnect, event 2 arrives between events 1 and 3. The recovered session is ready for handoff. Open the interactive walkthrough." />
+</a>
+
+<p align="center">
+  <strong><a href="https://rewaskc02-lang.github.io/Antix-Open-Source/">Try the walkthrough</a></strong>
+  &nbsp; · &nbsp;
+  <a href="START_HERE.md">Start contributing</a>
+  &nbsp; · &nbsp;
+  <a href="https://github.com/Rewaskc02-lang/Antix-Open-Source/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22">Good first issues</a>
+  &nbsp; · &nbsp;
+  <a href="https://github.com/Rewaskc02-lang/Antix-Open-Source/discussions">Discussions</a>
+</p>
+
 # Antix
 
-## Coding agent recovery and handoff
+Follow a local AI coding agent from your phone or browser.
 
-Follow a local coding agent from your browser or phone.
+When a connection drops, which commands finished? Which still need checking?
 
-If the connection drops, check what finished before retrying a command.
+Review the session and hand off unfinished work to another agent.
 
-**[Try the interactive walkthrough](https://rewaskc02-lang.github.io/Antix-Open-Source/)**
+## See recovery in action
 
-No install or account required. The walkthrough uses fictional events.
+The walkthrough uses simulated events. No setup or account is required.
 
-[Start contributing](START_HERE.md)
+1. **Disconnect.** Events 1 and 3 arrive. Antix holds 3 and acknowledges 1.
+2. **Reconnect.** Event 2 fills the gap. A repeat of 3 adds no duplicate.
+3. **Hand off.** Review the test result and flag the unverified full suite.
 
-[Ask a question](https://github.com/Rewaskc02-lang/Antix-Open-Source/discussions)
-
-## What happens after a disconnect?
-
-```mermaid
-flowchart TD
-  A["Events 1 and 3 arrive"] --> B["Keep both and acknowledge 1"]
-  B --> C{"Did event 2 arrive?"}
-  C -->|Yes| D["Advance the cursor to 3"]
-  C -->|No| E["Keep the gap visible to recovery logic"]
-  D --> F["Ignore an identical retry of 3"]
-```
-
-[Read the recovery test](apps/web/src/reconnect.test.ts)
+[See how the replay test works](apps/web/src/reconnect.test.ts)
 
 ## Run the local demo
 

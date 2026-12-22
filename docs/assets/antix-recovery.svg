@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 430" width="1120" height="430" role="img" aria-labelledby="title desc">
+  <title id="title">Antix — recovery walkthrough</title>
+  <desc id="desc">A simulated test session receives events one and three. Event two arrives on reconnect. The cursor advances to three and a handoff is ready for review.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".65"><stop stop-color="#092429"/><stop offset="1" stop-color="#154947"/></linearGradient>
+    <linearGradient id="ink"><stop stop-color="#8fe6bd" stop-opacity=".08"/><stop offset=".55" stop-color="#78dfbc" stop-opacity=".6"/><stop offset="1" stop-color="#a4edca" stop-opacity=".15"/></linearGradient>
+    <clipPath id="edge"><rect width="1120" height="430" rx="22"/></clipPath>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#f4f5e9}
+      .mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;letter-spacing:1px}
+      .green{fill:#aaf1c9}.dim{fill:#adcbc4}.amber{fill:#ffd08b}
+      .before{opacity:0}.after{opacity:1}
+      @media (prefers-reduced-motion:no-preference){
+        .before{animation:leave 4.6s both}.after{animation:arrive 4.6s both}
+        .pulse{animation:scan 4.6s both}
+      }
+      @keyframes leave{0%,48%{opacity:1}55%,100%{opacity:0}}
+      @keyframes arrive{0%,55%{opacity:0}63%,100%{opacity:1}}
+      @keyframes scan{0%,12%{opacity:0;transform:translateX(0)}24%,49%{opacity:1}55%,100%{opacity:0;transform:translateX(169px)}}
+    </style>
+  </defs>
+  <g clip-path="url(#edge)">
+    <rect width="1120" height="430" fill="url(#bg)"/>
+    <g fill="none" stroke="url(#ink)" stroke-width="1.4">
+      <path d="M-20 323 C130 213 222 530 387 339 S615 153 825 285"/>
+      <path d="M-20 329 C130 222 222 525 387 343 S615 163 825 291"/>
+      <path d="M-20 335 C130 231 222 520 387 347 S615 173 825 297"/>
+      <path d="M-20 341 C130 240 222 515 387 351 S615 183 825 303"/>
+      <path d="M-20 347 C130 249 222 510 387 355 S615 193 825 309"/>
+      <path d="M-20 353 C130 258 222 505 387 359 S615 203 825 315"/>
+      <path d="M-20 359 C130 267 222 500 387 363 S615 213 825 321"/>
+      <path d="M-20 365 C130 276 222 495 387 367 S615 223 825 327"/>
+      <path d="M-20 371 C130 285 222 490 387 371 S615 233 825 333"/>
+      <path d="M-20 377 C130 294 222 485 387 375 S615 243 825 339"/>
+      <path d="M-20 383 C130 303 222 480 387 379 S615 253 825 345"/>
+      <path d="M-20 389 C130 312 222 475 387 383 S615 263 825 351"/>
+      <path d="M-20 395 C130 321 222 470 387 387 S615 273 825 357"/>
+      <path d="M-20 401 C130 330 222 465 387 391 S615 283 825 363"/>
+      <path d="M-20 407 C130 339 222 460 387 395 S615 293 825 369"/>
+      <path d="M-20 413 C130 348 222 455 387 399 S615 303 825 375"/>
+      <path d="M-20 419 C130 357 222 450 387 403 S615 313 825 381"/>
+      <path d="M-20 425 C130 366 222 445 387 407 S615 323 825 387"/>
+      <path d="M-20 431 C130 375 222 440 387 411 S615 333 825 393"/>
+      <path d="M-20 437 C130 384 222 435 387 415 S615 343 825 399"/>
+      <path d="M-20 443 C130 393 222 430 387 419 S615 353 825 405"/>
+      <path d="M-20 449 C130 402 222 425 387 423 S615 363 825 411"/>
+      <path d="M-20 455 C130 411 222 420 387 427 S615 373 825 417"/>
+      <path d="M-20 461 C130 420 222 415 387 431 S615 383 825 423"/>
+      <path d="M-20 467 C130 429 222 410 387 435 S615 393 825 429"/>
+      <path d="M-20 473 C130 438 222 405 387 439 S615 403 825 435"/>
+    </g>
+    <path d="M58 84h12l10-23 15 45 14-33 7 11h14" stroke="#abf6cc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="148" y="90" class="mono green" style="letter-spacing:3px">DEVELOPER PREVIEW</text>
+    <text x="51" y="212" font-size="130" font-weight="700" letter-spacing="-8">Antix</text>
+    <text x="59" y="265" font-size="28" letter-spacing="-.6">Recover a coding session.</text>
+    <text x="59" y="301" font-size="28" letter-spacing="-.6">Hand it off with context.</text>
+    <rect x="514" y="49" width="554" height="332" rx="18" fill="#0a2429" stroke="#46726c"/>
+    <circle cx="550" cy="88" r="5" fill="#aaf1c9"/>
+    <text x="567" y="94" class="mono green">SESSION REPLAY</text>
+    <text x="1033" y="94" text-anchor="end" class="mono dim">SIMULATION</text>
+    <path stroke="#31504f" d="M515 119h552M548 286h486"/>
+    <path d="M622 181H960" stroke="#72938d" stroke-width="2" stroke-dasharray="5 6"/>
+    <g class="before">
+      <circle cx="791" cy="181" r="28" fill="#0a2429" stroke="#ffd08b" stroke-width="2" stroke-dasharray="5 4"/>
+      <text x="791" y="190" text-anchor="middle" font-size="25" class="amber">?</text>
+      <text x="791" y="248" text-anchor="middle" font-size="20" class="amber">Missing</text>
+      <text x="548" y="327" class="amber" font-size="24" font-weight="600">Reconnecting…</text>
+      <text x="548" y="356" class="dim" font-size="19">Event 3 is buffered. The cursor stays at 1.</text>
+    </g>
+    <circle class="pulse" cx="622" cy="181" r="6" fill="#ffd08b" opacity="0"/>
+    <g class="after">
+      <path d="M622 181H960" stroke="#aaf1c9" stroke-width="2"/>
+      <circle cx="791" cy="181" r="28" fill="#aaf1c9"/>
+      <text x="791" y="190" text-anchor="middle" font-weight="700" font-size="25" style="fill:#092429">2</text>
+      <text x="791" y="248" text-anchor="middle" font-size="20" class="green">Test passed</text>
+      <text x="548" y="327" class="green" font-size="24" font-weight="600">Ready for handoff</text>
+      <text x="548" y="356" class="dim" font-size="19">All 3 events recovered. Check the full suite next.</text>
+    </g>
+    <g text-anchor="middle">
+      <circle cx="622" cy="181" r="28" fill="#aaf1c9"/>
+      <circle cx="960" cy="181" r="28" fill="#aaf1c9"/>
+      <g font-weight="700" font-size="25">
+        <text x="622" y="190" style="fill:#092429">1</text>
+        <text x="960" y="190" style="fill:#092429">3</text>
+      </g>
+      <text x="622" y="248" font-size="20">Started</text>
+      <text x="960" y="248" font-size="20">Finished</text>
+    </g>
+  </g>
+</svg>
