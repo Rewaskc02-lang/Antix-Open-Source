@@ -1,10 +1,39 @@
 # Antix
 
-### Run a local coding agent from your browser and recover interrupted work.
+## Coding agent recovery and handoff
 
-Antix is an open-source developer preview built by Rewas Khatri and
-contributors. The hosted private alpha is for invited testers. You can try the
-local demo without a hosted account, Mac worker, or API credentials.
+Follow a local coding agent from your browser or phone.
+
+If the connection drops, check what finished before retrying a command.
+
+**[Try the interactive walkthrough](https://rewaskc02-lang.github.io/Antix-Open-Source/)**
+
+No install or account required. The walkthrough uses fictional events.
+
+[Start contributing](START_HERE.md)
+
+[Ask a question](https://github.com/Rewaskc02-lang/Antix-Open-Source/discussions)
+
+## What happens after a disconnect?
+
+```mermaid
+flowchart TD
+  A["Events 1 and 3 arrive"] --> B["Keep both and acknowledge 1"]
+  B --> C{"Did event 2 arrive?"}
+  C -->|Yes| D["Advance the cursor to 3"]
+  C -->|No| E["Keep the gap visible to recovery logic"]
+  D --> F["Ignore an identical retry of 3"]
+```
+
+[Read the recovery test](apps/web/src/reconnect.test.ts)
+
+## Run the local demo
+
+Antix is an open-source developer preview by Rewas Khatri and contributors.
+
+The hosted alpha is invite-only. The local demo uses a fake agent.
+
+Use Node.js 24+ and pnpm 12.5.1. No Mac worker or API key is required.
 
 ```sh
 pnpm install --frozen-lockfile
