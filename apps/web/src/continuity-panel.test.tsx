@@ -94,4 +94,52 @@ describe("AutomationPanel", () => {
       ).value,
     ).toContain("Completion contract");
   });
+
+  it("clears the copied notice when the prompt is edited, then copies again", async () => {
+    const user = userEvent.setup();
+    const writeText = vi
+      .spyOn(navigator.clipboard, "writeText")
+      .mockResolvedValue(undefined);
+    render(<AutomationPanel onBack={() => {}} />);
+
+    await user.type(
+      screen.getByLabelText("Automation objective"),
+      "Keep dependencies current",
+    );
+    await user.type(
+      screen.getByLabelText("Trigger or schedule"),
+      "Every Monday at 09:00 Asia/Kolkata",
+    );
+    await user.type(
+      screen.getByLabelText("Workflow steps"),
+      "Inspect outdated packages",
+    );
+    await user.type(
+      screen.getByLabelText("Verification checks"),
+      "Run pnpm check",
+    );
+    await user.click(
+      screen.getByRole("button", { name: "Generate automation prompt" }),
+    );
+    await user.click(
+      screen.getByRole("button", { name: "Copy automation prompt" }),
+    );
+    expect(screen.getByText("Automation prompt copied")).toBeInTheDocument();
+
+    const output = screen.getByLabelText(
+      "Generated automation prompt",
+    ) as HTMLTextAreaElement;
+    await user.type(output, " edited");
+    expect(
+      screen.queryByText("Automation prompt copied"),
+    ).not.toBeInTheDocument();
+    expect(output.value).toContain(" edited");
+
+    await user.click(
+      screen.getByRole("button", { name: "Copy automation prompt" }),
+    );
+    expect(writeText).toHaveBeenCalledTimes(2);
+    expect(writeText).toHaveBeenLastCalledWith(output.value);
+    expect(screen.getByText("Automation prompt copied")).toBeInTheDocument();
+  });
 });
