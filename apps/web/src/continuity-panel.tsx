@@ -271,7 +271,10 @@ export function AutomationPanel({ onBack }: PanelProps) {
           <textarea
             aria-label="Generated automation prompt"
             value={output}
-            onChange={(event) => setOutput(event.target.value)}
+            onChange={(event) => {
+              setOutput(event.target.value);
+              if (notice === "Automation prompt copied") setNotice("");
+            }}
             rows={20}
           />
           <button
