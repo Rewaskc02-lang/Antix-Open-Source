@@ -113,4 +113,42 @@ describe("Antix onboarding", () => {
     await user.click(screen.getByRole("button", { name: "Deny" }));
     expect(screen.getByText("Request denied")).toBeInTheDocument();
   });
+
+  it("protects an unsaved handoff in the demo with keyboard navigation", async () => {
+    const user = userEvent.setup();
+    render(<Dashboard />);
+
+    await user.click(
+      screen.getByRole("button", { name: /Create agent handoff/ }),
+    );
+    await user.type(
+      screen.getByLabelText("Last known state"),
+      "Synthetic unsaved demo state",
+    );
+
+    const backButton = screen.getByRole("button", { name: "Back" });
+    backButton.focus();
+    await user.keyboard("{Enter}");
+
+    expect(
+      screen.getByRole("alertdialog", { name: "Discard unsaved handoff?" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Stay" })).toHaveFocus();
+
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
+    expect(backButton).toHaveFocus();
+    expect(
+      (screen.getByLabelText("Last known state") as HTMLTextAreaElement).value,
+    ).toBe("Synthetic unsaved demo state");
+
+    await user.keyboard("{Enter}");
+    await user.tab();
+    expect(screen.getByRole("button", { name: "Discard" })).toHaveFocus();
+    await user.keyboard("{Enter}");
+
+    expect(
+      screen.getByRole("heading", { name: "Your agent is ready." }),
+    ).toBeInTheDocument();
+  });
 });

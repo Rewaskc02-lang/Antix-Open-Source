@@ -1,4 +1,4 @@
-import { FormEvent, useState } from "react";
+import { FormEvent, KeyboardEvent, useEffect, useRef, useState } from "react";
 
 import {
   buildAutomationPrompt,
@@ -13,19 +13,137 @@ interface ContinuityPanelProps extends PanelProps {
   readonly initialObjective?: string;
 }
 
+interface HandoffDraft {
+  readonly objective: string;
+  readonly reason: string;
+  readonly state: string;
+  readonly completed: string;
+  readonly remaining: string;
+  readonly commands: string;
+  readonly files: string;
+  readonly output: string;
+}
+
+const DEFAULT_INTERRUPTION_REASON = "Agent stopped unexpectedly";
+
 export function ContinuityPanel({
   initialObjective = "",
   onBack,
 }: ContinuityPanelProps) {
+  const initialDraftRef = useRef<HandoffDraft>({
+    objective: initialObjective,
+    reason: DEFAULT_INTERRUPTION_REASON,
+    state: "",
+    completed: "",
+    remaining: "",
+    commands: "",
+    files: "",
+    output: "",
+  });
+  const backButtonRef = useRef<HTMLButtonElement | null>(null);
+  const stayButtonRef = useRef<HTMLButtonElement | null>(null);
+  const discardButtonRef = useRef<HTMLButtonElement | null>(null);
+  const leavingRef = useRef(false);
+  const wasConfirmOpenRef = useRef(false);
+
   const [objective, setObjective] = useState(initialObjective);
   const [state, setState] = useState("");
   const [completed, setCompleted] = useState("");
   const [remaining, setRemaining] = useState("");
   const [commands, setCommands] = useState("");
   const [files, setFiles] = useState("");
-  const [reason, setReason] = useState("Agent stopped unexpectedly");
+  const [reason, setReason] = useState(DEFAULT_INTERRUPTION_REASON);
   const [output, setOutput] = useState("");
   const [notice, setNotice] = useState("");
+  const [showDiscardConfirm, setShowDiscardConfirm] = useState(false);
+
+  const initial = initialDraftRef.current;
+  const isDirty =
+    objective !== initial.objective ||
+    reason !== initial.reason ||
+    state !== initial.state ||
+    completed !== initial.completed ||
+    remaining !== initial.remaining ||
+    commands !== initial.commands ||
+    files !== initial.files ||
+    output !== initial.output;
+
+  useEffect(() => {
+    if (showDiscardConfirm) {
+      wasConfirmOpenRef.current = true;
+      stayButtonRef.current?.focus();
+      return;
+    }
+    if (wasConfirmOpenRef.current && !leavingRef.current) {
+      wasConfirmOpenRef.current = false;
+      backButtonRef.current?.focus();
+    }
+  }, [showDiscardConfirm]);
+
+  const handleBackClick = () => {
+    if (leavingRef.current || showDiscardConfirm) return;
+    if (!isDirty) {
+      leavingRef.current = true;
+      onBack();
+      return;
+    }
+    setShowDiscardConfirm(true);
+  };
+
+  const handleStay = () => {
+    setShowDiscardConfirm(false);
+  };
+
+  const handleDiscard = () => {
+    if (leavingRef.current) return;
+    leavingRef.current = true;
+    setObjective("");
+    setReason(DEFAULT_INTERRUPTION_REASON);
+    setState("");
+    setCompleted("");
+    setRemaining("");
+    setCommands("");
+    setFiles("");
+    setOutput("");
+    setNotice("");
+    setShowDiscardConfirm(false);
+    onBack();
+  };
+
+  const handleDialogKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      event.stopPropagation();
+      handleStay();
+      return;
+    }
+    if (event.key !== "Tab") return;
+
+    const focusable = [stayButtonRef.current, discardButtonRef.current].filter(
+      (element): element is HTMLButtonElement => element !== null,
+    );
+    if (focusable.length === 0) return;
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    const active = document.activeElement;
+
+    if (event.shiftKey) {
+      if (
+        active === first ||
+        !focusable.includes(active as HTMLButtonElement)
+      ) {
+        event.preventDefault();
+        last?.focus();
+      }
+      return;
+    }
+
+    if (active === last || !focusable.includes(active as HTMLButtonElement)) {
+      event.preventDefault();
+      first?.focus();
+    }
+  };
 
   const generate = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -76,7 +194,13 @@ export function ContinuityPanel({
 
   return (
     <section className="page continuity-page" aria-labelledby="handoff-title">
-      <button className="back" onClick={onBack} aria-label="Back">
+      <button
+        ref={backButtonRef}
+        type="button"
+        className="back"
+        onClick={handleBackClick}
+        aria-label="Back"
+      >
         ←
       </button>
       <p className="eyebrow">Agent continuity</p>
@@ -164,6 +288,42 @@ export function ContinuityPanel({
         <p className="notice" role="status">
           {notice}
         </p>
+      )}
+      {showDiscardConfirm && (
+        <div className="dialog-backdrop">
+          <div
+            className="confirm-dialog"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="discard-handoff-title"
+            aria-describedby="discard-handoff-description"
+            onKeyDown={handleDialogKeyDown}
+          >
+            <h2 id="discard-handoff-title">Discard unsaved handoff?</h2>
+            <p id="discard-handoff-description">
+              Leaving now will discard your current handoff draft and any
+              reviewed Markdown in memory.
+            </p>
+            <div className="action-row">
+              <button
+                ref={stayButtonRef}
+                type="button"
+                className="button secondary"
+                onClick={handleStay}
+              >
+                Stay
+              </button>
+              <button
+                ref={discardButtonRef}
+                type="button"
+                className="button danger"
+                onClick={handleDiscard}
+              >
+                Discard
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </section>
   );
