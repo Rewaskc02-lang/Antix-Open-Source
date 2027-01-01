@@ -93,6 +93,10 @@ test("builds a continuation handoff and project automation prompt", async ({
     /Commands not yet verified as run/u,
   );
   await page.getByRole("button", { name: "Back" }).click();
+  await expect(
+    page.getByRole("alertdialog", { name: "Discard unsaved handoff?" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Discard" }).click();
 
   await page.getByRole("button", { name: /Build automation prompt/ }).click();
   await page.getByLabel("Automation objective").fill("Keep Antix healthy");
